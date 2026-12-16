@@ -617,7 +617,7 @@ plan2learn2:
 # - jobName: legoland-keycloak-token-creator
 #   keycloakClientID: legoland
 #   keycloakClientUUID: d1fec000-baad-c0de-0000-004449504558
-#   roles: ["admin"]
+#   roles: ["os2mo-admin"]
 #   secret: aarhus-keycloak-token
 #
 # Where

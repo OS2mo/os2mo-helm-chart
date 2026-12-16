@@ -288,7 +288,7 @@ spec:
             - name: TF_VAR_client_name
               value: dipex
             - name: TF_VAR_client_roles
-              value: '["admin", "service_api"]'
+              value: '["os2mo-admin", "os2mo-service_api"]'
             - name: TF_VAR_client_secret
               valueFrom:
                 secretKeyRef:

@@ -98,7 +98,7 @@ spec:
             - name: TF_VAR_client_name
               value: {{ $keycloak_client_id }}
             - name: TF_VAR_client_roles
-              value: '["reader"]'
+              value: '["os2mo-reader"]'
             - name: TF_VAR_client_standard_flow_enabled
               value: 'true'
             - name: TF_VAR_client_valid_redirect_urls
