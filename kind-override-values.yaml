@@ -59,7 +59,7 @@ keycloak:
           "firstname": "Bruce",
           "lastname": "Lee",
           "email": "bruce@kung.fu",
-          "roles": ["admin"],
+          "roles": ["os2mo-admin"],
           "enabled": true
         }
       ]'
