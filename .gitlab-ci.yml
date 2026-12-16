@@ -139,20 +139,20 @@ pages:
 # Release stage
 ###############
 
-# Release to Dev:
-#   extends: .release-to-dev
-#   needs: ["Release version"]
-#   variables:
-#     ENDPOINT: os2mo/flux/helm/update-dev
-#
-# Release to Test:
-#   extends: .release-to-test
-#   needs: []
-#   variables:
-#     ENDPOINT: os2mo/flux/helm/update-test
-#
-# Release to Prod:
-#   extends: .release-to-prod
-#   needs: []
-#   variables:
-#     ENDPOINT: os2mo/flux/helm/update-prod
+Release to Dev:
+  extends: .release-to-dev
+  needs: ["Release version"]
+  variables:
+    ENDPOINT: os2mo/flux/helm/update-dev
+
+Release to Test:
+  extends: .release-to-test
+  needs: []
+  variables:
+    ENDPOINT: os2mo/flux/helm/update-test
+
+Release to Prod:
+  extends: .release-to-prod
+  needs: []
+  variables:
+    ENDPOINT: os2mo/flux/helm/update-prod
