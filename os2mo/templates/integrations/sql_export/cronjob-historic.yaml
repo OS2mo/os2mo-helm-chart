@@ -24,7 +24,7 @@ spec:
             - name: cronjob-sql-export
               image: curlimages/curl
               command: ["/bin/sh","-c"]
-              args: [ 'curl -X POST "http://sql-export-service:8000/trigger?resolve_dar=${RESOLVE_DAR}&historic=true"' ]
+              args: [ 'curl --silent --show-error --fail-with-body -X POST "http://sql-export-service:8000/trigger?resolve_dar=${RESOLVE_DAR}&historic=true"' ]
               env:
                 - name: RESOLVE_DAR
                   value: {{ .Values.sql_export.resolve_dar | quote }}
