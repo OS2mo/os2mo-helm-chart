@@ -198,7 +198,7 @@ database:
   image:
     registry: docker.io
     repository: postgres
-    tag: "11"
+    tag: "17"
   host: mox-db-service
   user: postgres
   # Name of the secret to use for external database.
