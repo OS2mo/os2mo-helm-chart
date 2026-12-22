@@ -49,6 +49,9 @@ spec:
             - name: KC_HOSTNAME
               value: "{{ $protocol }}://{{ .Values.ingress.hostname }}/auth/"
 
+            - name: KC_PROXY_HEADERS
+              value: xforwarded
+
             - name: KC_BOOTSTRAP_ADMIN_USERNAME
               value: admin
             - name: KC_BOOTSTRAP_ADMIN_PASSWORD
