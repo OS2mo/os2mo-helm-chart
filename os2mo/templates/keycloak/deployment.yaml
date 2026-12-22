@@ -30,19 +30,9 @@ spec:
           env:
             {{- $is_https := empty .Values.ingress.tls_secret }}
             {{- $protocol := ternary "http" "https" $is_https }}
-            - name: KC_HOSTNAME
-              value: "{{ $protocol }}://{{ .Values.ingress.hostname }}/auth/"
-
-            - name: KC_BOOTSTRAP_ADMIN_USERNAME
-              value: admin
-            - name: KC_BOOTSTRAP_ADMIN_PASSWORD
-              valueFrom:
-                secretKeyRef:
-                  name: {{ include "os2mo.keycloak_admin_secret" . }}
-                  key: admin_password
-
             # TODO(#73542): Remove the old Keycloak environment variables once
             # all os2mo-keycloak images run Keycloak 26.
+            {{- if eq .Values.keycloak.image.tag "74.1.2" }}
             - name: KC_HOSTNAME_URL
               value: "{{ $protocol }}://{{ .Values.ingress.hostname }}/auth/"
             - name: KC_HOSTNAME_ADMIN_URL
@@ -55,7 +45,18 @@ spec:
                 secretKeyRef:
                   name: {{ include "os2mo.keycloak_admin_secret" . }}
                   key: admin_password
-            # TODO(#73542): End of the old Keycloak environment variables.
+            {{- else }}
+            - name: KC_HOSTNAME
+              value: "{{ $protocol }}://{{ .Values.ingress.hostname }}/auth/"
+
+            - name: KC_BOOTSTRAP_ADMIN_USERNAME
+              value: admin
+            - name: KC_BOOTSTRAP_ADMIN_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "os2mo.keycloak_admin_secret" . }}
+                  key: admin_password
+            {{- end }}
             - name: KC_DB_URL_HOST
               value: {{ .Values.database.host }}
             - name: KC_DB_SCHEMA
